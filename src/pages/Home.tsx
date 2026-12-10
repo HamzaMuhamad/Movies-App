@@ -1,94 +1,70 @@
 import "./home.css";
 import { moviesTopRated, showImage, trending, getMovieGenres } from "../util/API";
 import type { iMultiContentResult } from "../util/API";
-import { useState, useEffect } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { TrendingContentCard } from "../components/assets/TrendingContentCard";
+import { Link } from "react-router-dom";
 
 
 function Home() {
-
-  let [isAhere, setIsAhere] = useState(true);
-  let lastChoice = 100;
-  
-
-  function generateRandInt (): number {
-    
-    let randInt = Math.floor(Math.random() * 20)
-    while (randInt == lastChoice) {
-      randInt = Math.floor(Math.random() * 20);
-    }
-    lastChoice = randInt;
-    return randInt
-  }
-
-  
-
-
-
+  const topRatedResults = useMemo(
+    () => moviesTopRated?.results ?? [],
+    [],
+  );
+  const [isAhere, setIsAhere] = useState(true);
+  const [heroMovie, setHeroMovie] = useState<iMultiContentResult | undefined>(
+    topRatedResults[0],
+  );
+  const [recentMovie, setRecentMovie] = useState<iMultiContentResult | undefined>(
+    topRatedResults[0],
+  );
+  const [oldMovie, setOldMovie] = useState<iMultiContentResult | undefined>(
+    topRatedResults[0],
+  );
+  const lastChoice = useRef(-1);
 
   useEffect(() => {
+    const interval = window.setInterval(() => {
+      if (topRatedResults.length === 0) return;
 
+      const nextIsRecent = !isAhere;
+      let randomIndex = Math.floor(Math.random() * topRatedResults.length);
+      while (topRatedResults.length > 1 && randomIndex === lastChoice.current) {
+        randomIndex = Math.floor(Math.random() * topRatedResults.length);
+      }
 
-    const old  = document.getElementById("old")! as HTMLImageElement;
-    const recent = document.getElementById("recent")! as HTMLImageElement;
-    const movieRating = document.getElementById("rating")! as HTMLParagraphElement;
-    const movieGenre = document.getElementById("movie-genre")! as HTMLParagraphElement;
-    const movieTitle = document.getElementById("title")! as HTMLHeadingElement;
+      lastChoice.current = randomIndex;
+      const currentMovie = topRatedResults[randomIndex];
 
-    const interval = setInterval(() => {
-      setIsAhere(!isAhere);
+      setHeroMovie(currentMovie);
+      if (nextIsRecent) {
+        setRecentMovie(currentMovie);
+      } else {
+        setOldMovie(currentMovie);
+      }
+      setIsAhere(nextIsRecent);
     }, 5000);
-    
 
-    function movieDetails (currentMovie: iMultiContentResult):void {
-      movieRating.innerText = currentMovie!.vote_average.toFixed(1);
-      movieTitle.innerText = currentMovie.title ?? currentMovie.name ?? "Untitled";
-      movieGenre.innerText = getMovieGenres(currentMovie.genre_ids).join(", ");
-    }
-
-
-    let currentRandInt = generateRandInt();
-    let currentMovie = moviesTopRated?.results[currentRandInt];
-    if (isAhere) {
-      currentRandInt = generateRandInt();
-      currentMovie = moviesTopRated?.results[currentRandInt];
-      
-      
-      recent.src = showImage(currentMovie.poster_path);
-      movieDetails(currentMovie);
-      
-      
-    } else if (!isAhere) {
-      currentRandInt = generateRandInt();
-      currentMovie = moviesTopRated?.results[currentRandInt];
-
-      old.src = showImage(currentMovie.poster_path);
-      
-      movieDetails(currentMovie);
-      
-    }
-    
-    return () => clearInterval(interval);
-  }, [isAhere]);
+    return () => window.clearInterval(interval);
+  }, [isAhere, topRatedResults]);
   
 
       // Trending movies Display Function ***
   function trendingNowMovies (): React.JSX.Element[] {
 
-    let movies: React.JSX.Element[] = [] ;
-    let trendingResults = trending.results;
+    const movies: React.JSX.Element[] = [];
+    const trendingResults = trending.results;
 
-    trendingResults.forEach((movie): void => {
-      let title = movie.title ? movie.title : movie.name as string;
-      let genre = getMovieGenres(movie.genre_ids).join(", ");
-      let movieRate = movie.vote_average;
-      let movieImgUrl = showImage(movie.poster_path) ;
+    trendingResults?.forEach((movie): void => {
+      const title = movie.title ? movie.title : (movie.name as string);
+      const genre = getMovieGenres(movie.genre_ids).join(", ");
+      const movieRate = movie.vote_average;
+      const movieImgUrl = showImage(movie.poster_path);
 
-      movies.push(<TrendingContentCard key={title} title={title} genreOrChar={genre} contentRate={movieRate} movieImgUrl={movieImgUrl} />);
+      movies.push(<TrendingContentCard key={movie.id} title={title} genreOrChar={genre} contentRate={movieRate} movieImgUrl={movieImgUrl} />);
+    });
 
-    })
-
-    return movies
+    return movies;
 
   }
 
@@ -98,8 +74,18 @@ function Home() {
 
         <section id="movies-crossfade" className="overlay relative mb-6 h-[60vh]">
 
-          <img id="recent" className="absolute h-full w-full object-cover " alt="" />
-          <img id="old" className="absolute h-full w-full object-cover "   alt="" />
+          <img
+            id="recent"
+            className="absolute h-full w-full object-cover"
+            src={recentMovie ? showImage(recentMovie.poster_path) : undefined}
+            alt={heroMovie?.title ?? heroMovie?.name ?? ""}
+          />
+          <img
+            id="old"
+            className="absolute h-full w-full object-cover"
+            src={oldMovie ? showImage(oldMovie.poster_path) : undefined}
+            alt=""
+          />
 
           <section className="absolute z-10 flex h-16 w-full items-center justify-between bg-[#131314cc] px-4 backdrop-blur-md">
 
@@ -148,22 +134,31 @@ function Home() {
                   <path d="M2.23125 11.0833L3.17917 6.98542L0 4.22917L4.2 3.86458L5.83333 0L7.46667 3.86458L11.6667 4.22917L8.4875 6.98542L9.43542 11.0833L5.83333 8.91042L2.23125 11.0833Z" fill="#FFB95F"/>
                 </svg>
 
-                <p id="rating" className="text-sm leading-[19.6px] font-semibold tracking-[0.28px] text-[#FFB95F] ">8.7</p>
+                <p id="rating" className="text-sm leading-[19.6px] font-semibold tracking-[0.28px] text-[#FFB95F] ">
+                  {heroMovie?.vote_average.toFixed(1) ?? "0.0"}
+                </p>
               </div>
 
               <p className="text-xs text-[#958EA0]">•</p>
 
-              <p id="movie-genre" className="text-xs leading-[14.4px] font-medium tracking-[0.6px] text-[#958EA0]">Sci-Fi, Drama</p> {/* Genre */}
+              <p id="movie-genre" className="text-xs leading-[14.4px] font-medium tracking-[0.6px] text-[#958EA0]">
+                {heroMovie ? getMovieGenres(heroMovie.genre_ids).join(", ") : ""}
+              </p> {/* Genre */}
 
 
             </div>
 
-            <h2 id="title" className="tracking[-0.8px] pb-4 text-center text-[40px] leading-12 font-extrabold text-[#E5E2E3] ">Interstellar</h2>
+            <h2 id="title" className="tracking[-0.8px] pb-4 text-center text-[40px] leading-12 font-extrabold text-[#E5E2E3] ">
+              {heroMovie?.title ?? heroMovie?.name ?? "Untitled"}
+            </h2>
 
 
 
             {/* *** After creating the Movie component, You have to back here and add the link to the Movie *** */}
-            <button className="flex h-11 w-70 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary-200 px-6 py-2">
+            <Link
+              to={heroMovie ? `/movies/${heroMovie.id}` : "/movies"}
+              className="flex h-11 w-70 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary-200 px-6 py-2"
+            >
 
               <div> {/* SVG Container */}
                 <svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -173,7 +168,7 @@ function Home() {
               </div>
               <p className="text-sm leading-[19.6px] font-semibold tracking-[0.28px] text-[#23005C]">View Details</p>
 
-            </button>
+            </Link>
             
           </section>
 

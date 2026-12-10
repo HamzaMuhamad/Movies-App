@@ -105,8 +105,8 @@ function showImage(posterPath) {
    * @returns {string}*/ 
   function getMovieGenres(ids) {
       let genres = [];
-      moviesGenre?.genres.forEach((category) => {
-        ids.forEach((current) => {
+      moviesGenre?.genres?.forEach((category) => {
+        ids?.forEach((current) => {
           if (category.id == current) {
             if (category.name.startsWith("Science")) {
               genres.push("Sci-Fi")
