@@ -1,22 +1,30 @@
 import { showImage } from "../../util/API";
-// import type { iContentResults, iMultiContentSearchResult  } from "../../util/API";
+import { NavLink, useLocation } from "react-router-dom";
 
 
 interface BaseContent {
+  id: number,
   poster_path: string,
   title?: string,
   name?: string,
   vote_average: number,
+  media_type?: "movie" | "tv",
 }
 
 export default function ContentCard<T extends BaseContent>({theContent}: {theContent: T}) {
 
-  let posterPath = showImage(theContent.poster_path);
-  let title = theContent.title ?? theContent.name ?? "Unknown";
-  let rate = theContent.vote_average.toFixed(1);
+  const posterPath = showImage(theContent.poster_path);
+  const title = theContent.title ?? theContent.name ?? "Unknown";
+  const rate = theContent.vote_average.toFixed(1);
+  const location = useLocation();
+  const isTv = theContent.media_type === "tv" || location.pathname === "/tv";
+  const detailsUrl = `/${isTv ? "tv" : "movies"}/${theContent.id}`;
 
   return (
-    <section className="rounded-lg bg-[#f0ebf4f0] overflow-hidden flex flex-col gap-3 pb-4 grow w-40 ">
+    <NavLink
+      to={detailsUrl}
+      className="rounded-lg bg-[#f0ebf4f0] overflow-hidden flex flex-col gap-3 pb-4 grow w-40"
+    >
       <div className="h-5/7 w-full overflow-hidden">
         <img src={posterPath} alt={title} className="w-full object-cover" />
       </div>
@@ -31,7 +39,7 @@ export default function ContentCard<T extends BaseContent>({theContent}: {theCon
           </svg>
         </div><p className="text-xs text-[#FFB95F] font-medium leading-3.5 tracking-[0.6px]">{rate}</p>
       </div>
-    </section>
+    </NavLink>
   )
 
 

@@ -1,7 +1,6 @@
 
 
-import { useState, useEffect } from "react";
-import { movies, tvShows, showImage } from "../../util/API";
+import { showImage } from "../../util/API";
 import type { iMultiContentResult } from "../../util/API";
 import Loading from "../../components/loading/Loading"
 import { useLoaderData } from "react-router-dom";
@@ -13,7 +12,7 @@ export default function Content() {
   /**
    * [YEAR, MONTH, DAY] */
   function releaseDate (content:iMultiContentResult  ): number[] {
-    let date = content?.release_date ?? content?.first_air_date ?? "unknown";  
+    const date = content?.release_date ?? content?.first_air_date ?? "unknown";
     
     return date!.split('-').map((item) => +item);
   };
@@ -30,9 +29,9 @@ export default function Content() {
 
   function ContentCard({theContent}: {theContent: iMultiContentResult}) {
 
-    let posterPath = showImage(theContent.poster_path);
-    let title = theContent.title ?? theContent.name ?? "Unknown";
-    let rate = theContent.vote_average.toFixed(1);
+    const posterPath = showImage(theContent.poster_path);
+    const title = theContent.title ?? theContent.name ?? "Unknown";
+    const rate = theContent.vote_average.toFixed(1);
 
     return (
       <section className="rounded-lg bg-[#f0ebf4f0] overflow-hidden flex flex-col gap-3 pb-4 grow w-40 ">
@@ -58,7 +57,7 @@ export default function Content() {
 
 
   function displayCards(): React.JSX.Element[] {
-    let cards: React.JSX.Element[] = []
+    const cards: React.JSX.Element[] = []
     content?.forEach((card) => {
       cards.push(<ContentCard key={card.id} theContent={card}/>)
     })

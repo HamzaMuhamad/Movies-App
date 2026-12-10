@@ -1,18 +1,19 @@
-// import { StrictMode } from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-// import Loading from "./components/loading/Loading.tsx";
-// import ContentDetails from "./pages/content/ContentDetails";
 import Content from "./pages/content/Content";
 import Search from "./pages/search/Search";
 import Home from "./pages/Home";
-// import Actor from "./pages/actors/ActorDetails.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { movies, tvShows, search } from "./util/API";
 
 import Layout from "./components/layout/Layout";
 import Actors from "./pages/actors/Actors";
-
+import {
+  ActorDetailsRoute,
+  MovieDetailsRoute,
+  TvDetailsRoute,
+} from "./routes/DetailRoutes";
 
 const router = createBrowserRouter([
 
@@ -45,6 +46,18 @@ const router = createBrowserRouter([
         path: "people",
         Component: Actors
       },
+      {
+        path: "movies/:id",
+        Component: MovieDetailsRoute
+      },
+      {
+        path: "tv/:id",
+        Component: TvDetailsRoute
+      },
+      {
+        path: "people/:id",
+        Component: ActorDetailsRoute
+      },
     
       {
         path: "search",
@@ -64,18 +77,15 @@ const router = createBrowserRouter([
       }
     ]
   },
-])
+], {
+  basename: import.meta.env.BASE_URL,
+})
 
 createRoot(document.getElementById("root")!).render(
-  // <StrictMode>
+  <StrictMode>
     <section>
-      {/* <Navbar /> */}
-      {/* <Home /> */}
-      {/* <ContentDetails isMovie={true} id={503} /> */}
-      {/* <Actor id={503} /> */}
-      {/* <Content areMovies={true} /> */}
-      {/* <Loading /> */}
+
       <RouterProvider router={router} />
     </section>
-  // </StrictMode>,
+  </StrictMode>,
 );

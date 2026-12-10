@@ -17,7 +17,14 @@ let personsPopularUrl = "https://api.themoviedb.org/3/person/popular";
 
 
 
-let options = {method: "GET",headers: {accept: "application/json", Authorization: "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIwOWRmZDdmM2YzZGI3ODcyNTBmOWFjMTgzNzI1MmMxNyIsIm5iZiI6MTc4NzQxMjcwNC42MDgsInN1YiI6IjZhODljMGUwOWExYmI4ZGEwYjcxZTQ1ZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.Aps3RWzYPyuXoPMv2dNMK750lqHQXsVRf-f64sou8QY"}};
+const tmdbToken = import.meta.env.VITE_TMDB_BEARER_TOKEN;
+let options = {
+  method: "GET",
+  headers: {
+    accept: "application/json",
+    ...(tmdbToken ? { Authorization: `Bearer ${tmdbToken}` } : {}),
+  },
+};
 
 
 async function fetching (url) {

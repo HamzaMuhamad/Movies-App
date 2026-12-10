@@ -63,8 +63,11 @@ The project is built as a responsive single-page application with reusable React
 git clone https://github.com/HamzaMuhamad/Movies-App.git
 cd Movies-App
 npm install
+cp .env.example .env
 npm run dev
 ```
+
+Add a TMDB API read access token to `VITE_TMDB_BEARER_TOKEN` in `.env`.
 
 Open the local URL printed by Vite to view the app.
 

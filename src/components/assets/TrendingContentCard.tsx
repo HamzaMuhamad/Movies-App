@@ -79,4 +79,8 @@ function SimilarContent({posterPath, title, yearReleased}: {
 
 };
 
-export {TrendingContentCard, SimilarContent};
+export {
+  TrendingContentCard,
+  TrendingContentCard as ContentCard,
+  SimilarContent,
+};
