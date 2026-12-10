@@ -1,75 +1,97 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🎬 Movies App
 
-Currently, two official plugins are available:
+### Find your next favorite film, series, or story.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A modern movie-discovery experience for exploring films, TV shows, and the people behind them — powered by the TMDB API.
 
-## React Compiler
+[**Live Demo**](https://your-demo-link-here) · [Features](#features) · [Getting Started](#getting-started)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white)
 
-## Expanding the ESLint configuration
+</div>
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Overview
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Movies App brings movie and television discovery into one clean, engaging interface. Browse popular content, explore trending titles, look up cast and crew, and discover the filmographies of your favorite performers.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The project is built as a responsive single-page application with reusable React components, client-side routing, and live entertainment data from TMDB.
 
+## Live Demo
+
+> **Demo link:** Replace the placeholder below with your deployed app URL.
+
+🔗 [Open Movies App](https://your-demo-link-here)
+
+## Features
+
+- **Discover content** — browse movies, TV shows, trending titles, and popular people.
+- **Explore the details** — view content information, cast and crew, and similar titles.
+- **Follow filmographies** — explore movie and TV credits for performers.
+- **Search the catalog** — find entertainment across the available content.
+- **Responsive interface** — enjoy a layout designed to work across screen sizes.
+- **Smooth interactions** — subtle motion and transitions enhance navigation.
+
+## Built With
+
+| Technology | Purpose |
+| --- | --- |
+| React 19 | Component-based user interface |
+| TypeScript 6 | Typed application code |
+| React Router | Client-side navigation and data loading |
+| Tailwind CSS 4 | Utility-first styling |
+| Framer Motion | UI transitions and animation |
+| TMDB API | Movie, television, and people data |
+| Vite | Development server and production bundling |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- Access to the TMDB API
+
+### Install and run locally
+
+```bash
+git clone https://github.com/HamzaMuhamad/Movies-App.git
+cd Movies-App
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local URL printed by Vite to view the app.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Available scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Type-check and create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
 
+## Project Structure
+
+```text
+src/
+├── components/   # Shared UI, navigation, layout, and content components
+├── pages/        # Home, content, people, and search pages
+├── util/         # TMDB API helpers and TypeScript declarations
+├── index.css     # Global styles
+└── main.tsx      # Application entry point and router
 ```
+
+## Data & Attribution
+
+This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and television data and images are provided by [TMDB](https://www.themoviedb.org/).
+
+## License
+
+No license has been specified for this project yet. Contact the repository owner before reusing or distributing the code.
