@@ -24,24 +24,31 @@ function Navbar() {
    *
    */
 
-  let [openSearch, setOpenSearch] = useState(false);
+  const [openSearch, setOpenSearch] = useState(false);
 
   function searchIconClick() {
     setOpenSearch(!openSearch);
   }
 
-  let searchBar: React.JSX.Element = (
+  const searchBar: React.JSX.Element = (
     <li className="flex items-center border-2 rounded-full px-5 border-[#b4b1b9] overflow-hidden ">
-      <form action="" method="GET" className="flex items-center">
+      <form action="/search" method="GET" className="flex items-center">
         <input
-          type="text"
-          name="search"
-          id=""
+          type="search"
+          name="query"
+          id="search-query"
           placeholder="Movie/TV Show/actor"
+          aria-label="Search movies, TV shows, and actors"
+          required
           className="outline-0"
         />
+        <button type="submit" className="ml-2 text-sm font-semibold">
+          Search
+        </button>
       </form>
-      <div
+      <button
+        type="button"
+        aria-label="Close search"
         onClick={searchIconClick}
         className="min-h-15.5 p-2 flex flex-col items-center justify-center w-12 translate-x-5 cursor-pointer hover:bg-[#b4b1b925] rounded-3xl duration-200"
       >
@@ -59,7 +66,7 @@ function Navbar() {
         >
           <path d="M285.08,230.397L456.218,59.27c6.076-6.077,6.076-15.911,0-21.986L423.511,4.565c-2.913-2.911-6.866-4.55-10.992-4.55  c-4.127,0-8.08,1.639-10.993,4.55l-171.138,171.14L59.25,4.565c-2.913-2.911-6.866-4.55-10.993-4.55  c-4.126,0-8.08,1.639-10.992,4.55L4.558,37.284c-6.077,6.075-6.077,15.909,0,21.986l171.138,171.128L4.575,401.505  c-6.074,6.077-6.074,15.911,0,21.986l32.709,32.719c2.911,2.911,6.865,4.55,10.992,4.55c4.127,0,8.08-1.639,10.994-4.55  l171.117-171.12l171.118,171.12c2.913,2.911,6.866,4.55,10.993,4.55c4.128,0,8.081-1.639,10.992-4.55l32.709-32.719  c6.074-6.075,6.074-15.909,0-21.986L285.08,230.397z" />
         </svg>
-      </div>
+      </button>
     </li>
   );
 

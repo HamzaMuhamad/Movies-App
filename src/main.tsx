@@ -44,19 +44,25 @@ const router = createBrowserRouter([
       {
         path: "people",
         Component: Actors
+      },
+    
+      {
+        path: "search",
+        loader: async ({request}) => {
+          const requestURL = new URL(request.url);
+          const searchParams = requestURL.searchParams;
+          const query = searchParams.get("query")?.trim() ?? "";
+          const page = searchParams.get("page") ?? "1";
+
+          if (!query) {
+            return {page: 1, results: [], total_pages: 0, total_results: 0};
+          }
+
+          return await search(query, page);
+        },
+        Component: Search
       }
-
     ]
-  },
-
-  {
-    path: "/search",
-    loader: async ({request}) => {
-      const requestURL = new URL(request.url);
-      const searchParams = requestURL.searchParams;
-      return await search(searchParams.get("page"), searchParams.get("query"))
-    },
-    Component: Search
   },
 ])
 

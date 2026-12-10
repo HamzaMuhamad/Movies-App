@@ -78,8 +78,9 @@ const tvWorksURL = async (personId) => {
 
 };
 
-function search (searchQuery, pageNumber) {
-  return fetching(`https://api.themoviedb.org/3/search/multi?query=${searchQuery}&page=${pageNumber}`);
+function search (searchQuery, pageNumber = "1") {
+  const searchParams = new URLSearchParams({query: searchQuery, page: pageNumber});
+  return fetching(`https://api.themoviedb.org/3/search/multi?${searchParams}`);
 }
 
 

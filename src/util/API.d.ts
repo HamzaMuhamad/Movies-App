@@ -142,13 +142,16 @@ export interface iMultiContentResult {
   vote_count: number;
 }
 
-export interface iMutliSearchContent extends iMultiContent {
-  results: (iMultiContentSearchResult | iMultiPersonSearchResult)[],
-};
+export interface iMultiSearchContent {
+  page: number;
+  results: (iMultiContentSearchResult | iMultiPersonSearchResult)[];
+  total_pages: number;
+  total_results: number;
+}
 
 export interface iMultiContentSearchResult extends iMultiContentResult {
   original_country?: string[];
-  media_type?: string
+  media_type?: "movie" | "tv"
 };
 
 export interface iMultiPersonSearchResult {
@@ -156,7 +159,7 @@ export interface iMultiPersonSearchResult {
   gender: number, 
   id: number,
   known_for: iMultiContentSearchResult[],
-  media_type: string,
+  media_type: "person",
   name: string,
   original_name: string,
   popularity: number,
@@ -268,4 +271,4 @@ export const personById: (personId: number) => Promise<iPerson>;
 export const moviesWorksURL: (personId: number) => Promise<iKnownFor[]>;
 export const tvWorksURL: (personId: number) => Promise<iKnownFor[]>;
 export function getMovieGenres(ids: number[]): string[];
-export const search: (pageNumber: string | null, searchQuery: string | null) => Promise<any>
+export const search: (searchQuery: string, pageNumber?: string) => Promise<iMultiSearchContent>
